@@ -10,18 +10,17 @@ pub trait Backend {
 }
 
 // Markdown 转 HTML 辅助函数
-pub fn markdown_to_html(md: &str) -> String {
+pub fn markdown_to_html(md: &str, css: &str) -> String {
     use pulldown_cmark::{html, Options, Parser};
-    
+
     let mut options = Options::empty();
     options.insert(Options::ENABLE_TABLES);
     options.insert(Options::ENABLE_TASKLISTS);
-    
+
     let parser = Parser::new_ext(md, options);
     let mut html_output = String::new();
     html::push_html(&mut html_output, parser);
-    
-    // 包装一下 HTML 和 CSS
+    // 包装 HTML 和 CSS
     format!(
         r#"
 <!DOCTYPE html>
@@ -29,13 +28,7 @@ pub fn markdown_to_html(md: &str) -> String {
 <head>
 <meta charset="UTF-8">
 <style>
-    body {{ font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }}
-    pre {{ background: #f4f4f4; padding: 10px; border-radius: 5px; }}
-    code {{ background: #f4f4f4; padding: 2px 5px; border-radius: 3px; }}
-    table {{ border-collapse: collapse; width: 100%; }}
-    th, td {{ border: 1px solid #ddd; padding: 8px; }}
-    th {{ background-color: #f2f2f2; }}
-    img {{ max-width: 100%; }}
+{}
 </style>
 </head>
 <body>
@@ -43,6 +36,7 @@ pub fn markdown_to_html(md: &str) -> String {
 </body>
 </html>
         "#,
+        css,
         html_output
     )
 }

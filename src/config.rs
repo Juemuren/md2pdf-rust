@@ -5,6 +5,7 @@ use std::path::PathBuf;
 pub struct Config {
     pub browser_path: String,
     pub pdf_options: PdfConfig,
+    pub css_path: Option<String>,
 }
 
 #[derive(Debug, Deserialize, Serialize, Clone)]
@@ -40,6 +41,7 @@ impl Default for Config {
                 paper_width: None,
                 paper_height: None,
             },
+            css_path: None,
         }
     }
 }

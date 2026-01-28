@@ -5,6 +5,8 @@ browser_path: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe
 # Linux 示例
 # browser_path: "/usr/bin/google-chrome"
 
+# 自定义 CSS 文件路径
+css_path: "custom.css"
 
 pdf_options:
   landscape: false

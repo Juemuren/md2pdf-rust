@@ -17,6 +17,15 @@ impl ChromeBackend {
     }
 }
 
+const DEFAULT_CSS: &str = r"
+body { background: white; margin: 0 auto; padding: 20px; }
+pre { background: white; padding: 10px; border-radius: 5px; }
+code { background: white; padding: 2px 5px; border-radius: 3px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid gray; padding: 8px; }
+img { max-width: 100%; }
+";
+
 #[async_trait::async_trait]
 impl Backend for ChromeBackend {
     async fn convert(&self, input_path: &Path, output_path: &Path) -> Result<()> {
@@ -24,8 +33,20 @@ impl Backend for ChromeBackend {
         let md_content = fs::read_to_string(input_path)
             .with_context(|| format!("Unable to read file {:?}", input_path))?;
             
+        // 读取 CSS 内容
+        let css = if let Some(ref css_path) = self.config.css_path {
+            match fs::read_to_string(css_path) {
+                Ok(content) => content,
+                Err(_) => {
+                    // 读取失败则回退为内置样式
+                    String::from(DEFAULT_CSS)
+                }
+            }
+        } else {
+            String::from(DEFAULT_CSS)
+        };
         // 转为 HTML
-        let html = markdown_to_html(&md_content);
+        let html = markdown_to_html(&md_content, &css);
 
         // 创建临时文件
         let parent_dir = input_path.parent().unwrap_or_else(|| Path::new("."));
