@@ -1,0 +1,15 @@
+# Windows 示例
+browser_path: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+# macOS 示例
+# browser_path: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# Linux 示例
+# browser_path: "/usr/bin/google-chrome"
+
+
+pdf_options:
+  landscape: false
+  print_background: true
+  margin_top: 0.4
+  margin_bottom: 0.4
+  margin_left: 0.4
+  margin_right: 0.4
