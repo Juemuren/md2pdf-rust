@@ -9,7 +9,7 @@
 
 ## 使用说明
 
-1. 获取  `md2pdf` 二进制程序
+1. 获取 `md2pdf` 二进制程序
 2. 准备一个 **YAML** 配置文件。可以参考 [config.yaml](config.yaml)
 3. （可选）准备一个 **CSS** 文件，将相对路径写入配置文件的 `css_path` 字段
 4. 运行 `./md2pdf -i input.md -o output.pdf -c config.yaml`
@@ -28,6 +28,7 @@
 | 将 Markdown 转为 HTML | pulldown-cmark  |
 | 调用 Headless Chrome  | headless_chrome |
 | 解析命令行参数        | clap            |
+| 解析 YAML 配置文件    | serde_yaml      |
 | 创建临时文件          | tempfile        |
 
 ## 示例
